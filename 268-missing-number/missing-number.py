@@ -1,7 +1,8 @@
-class Solution:
-    def missingNumber(self, nums: list[int]) -> int:
-        i=0
-        while i<len(nums)+1:
-            if i not in nums:
-                return i
-            i+=1
+class Solution(object):
+    def missingNumber(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        a=len(nums)
+        return (a*(a+1))//2 - sum(nums)
