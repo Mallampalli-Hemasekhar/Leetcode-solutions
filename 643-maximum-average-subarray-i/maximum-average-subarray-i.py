@@ -1,18 +1,11 @@
-class Solution(object):
-    def findMaxAverage(self, nums, k):
-        """
-        :type nums: List[int]
-        :type k: int
-        :rtype: float
-        """
-        l = 0
-        s = 0
-        maxi = float('-inf')
+class Solution:
+    def findMaxAverage(self, nums: list[int], k: int) -> float:
+        l=0
+        total=sum(nums[:k])
+        res=total
+        for r in range(k,len(nums)):
+            total+=(nums[r]-nums[l])
 
-        for r in range(len(nums)):
-            s += nums[r]
-            if (r - l + 1) == k:
-                maxi = max(maxi, float (s)/ k)    
-                s -= nums[l]
-                l += 1
-        return float(maxi)
+            res=max(res,total)
+            l+=1
+        return res/k
