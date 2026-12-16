@@ -9,7 +9,7 @@ class Solution:
         temp=res
 
         while l1 and l2:
-            if l1.val <l2.val:
+            if l1.val <= l2.val:
                 temp.next=l1
                 l1=l1.next
                  
