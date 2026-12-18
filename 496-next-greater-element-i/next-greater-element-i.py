@@ -5,14 +5,21 @@ class Solution(object):
         :type nums2: List[int]
         :rtype: List[int]
         """
-        dic={}
-        for i in range(len(nums1)):
-            dic[nums1[i]] = i
-        res=[-1]*len(nums1)
-        stack=[]
-
-        for i in nums2:
-            while stack and i>stack[-1]:
-                res[dic[stack.pop()]]=i
-            if i in nums1: stack.append(i)
-        return res
+        a=[]
+        i=0
+        j=0
+        while i<len(nums1) and j<len(nums2):
+            if nums1[i]!=nums2[j]:
+                j+=1
+                
+            else:
+                k=j+1
+                while k<len(nums2) and nums2[k]<=nums2[j]  :
+                    k+=1
+                if k < len(nums2):
+                    a.append(nums2[k])
+                else:
+                    a.append(-1)
+                i+=1
+                j=0
+        return a
